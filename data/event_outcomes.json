@@ -1,0 +1,284 @@
+{
+  "EVT-20260620151121-3F387B": {
+    "event_id": "EVT-20260620151121-3F387B",
+    "timestamp": "2026-06-20T15:11:21.642817",
+    "prediction": {
+      "impact_score": 54.9,
+      "risk_category": "High",
+      "closure_probability": 54.5,
+      "officers_recommended": 7,
+      "barricades_recommended": 12,
+      "normalisation_time": 98,
+      "event_cause": "public_event",
+      "corridor": "Bellary Road 1",
+      "day": "Saturday",
+      "hour": 17
+    },
+    "actual": {
+      "severity": "High",
+      "duration_min": 120,
+      "road_closure": true,
+      "officers_used": 10,
+      "barricades_used": 15,
+      "notes": "",
+      "recorded_at": "2026-06-20T15:12:16.618974"
+    },
+    "evaluation": {
+      "event_id": "EVT-20260620151121-3F387B",
+      "overall_score": 88.2,
+      "grade": "A",
+      "severity_accuracy": 100,
+      "severity_detail": {
+        "predicted": "High",
+        "actual": "High",
+        "delta": 0
+      },
+      "duration_accuracy": 81.7,
+      "duration_detail": {
+        "predicted_min": 98,
+        "actual_min": 120
+      },
+      "closure_accuracy": 100,
+      "closure_detail": {
+        "predicted_likely": true,
+        "predicted_probability": 54.5,
+        "actual": true,
+        "correct": true
+      },
+      "resource_accuracy": 73.0,
+      "resource_detail": {
+        "officers": {
+          "predicted": 7,
+          "actual": 10,
+          "delta": 3,
+          "accuracy": 70
+        },
+        "barricades": {
+          "predicted": 12,
+          "actual": 15,
+          "delta": 3,
+          "accuracy": 76
+        }
+      },
+      "recommendation_drift": 11.8
+    }
+  },
+  "EVT-20260620155511-921902": {
+    "event_id": "EVT-20260620155511-921902",
+    "timestamp": "2026-06-20T15:55:11.451669",
+    "prediction": {
+      "impact_score": 54.9,
+      "risk_category": "High",
+      "closure_probability": 54.5,
+      "officers_recommended": 7,
+      "barricades_recommended": 12,
+      "normalisation_time": 98,
+      "event_cause": "public_event",
+      "corridor": "Bellary Road 1",
+      "day": "Saturday",
+      "hour": 17
+    },
+    "actual": null,
+    "evaluation": null
+  },
+  "EVT-20260620155630-32F2A6": {
+    "event_id": "EVT-20260620155630-32F2A6",
+    "timestamp": "2026-06-20T15:56:30.873503",
+    "prediction": {
+      "impact_score": 54.9,
+      "risk_category": "High",
+      "closure_probability": 54.5,
+      "officers_recommended": 7,
+      "barricades_recommended": 12,
+      "normalisation_time": 98,
+      "event_cause": "public_event",
+      "corridor": "Bellary Road 1",
+      "day": "Saturday",
+      "hour": 17
+    },
+    "actual": null,
+    "evaluation": null
+  },
+  "EVT-20260620160201-1AC47E": {
+    "event_id": "EVT-20260620160201-1AC47E",
+    "timestamp": "2026-06-20T16:02:01.406699",
+    "prediction": {
+      "impact_score": 54.9,
+      "risk_category": "High",
+      "closure_probability": 54.5,
+      "officers_recommended": 7,
+      "barricades_recommended": 12,
+      "normalisation_time": 98,
+      "event_cause": "public_event",
+      "corridor": "Bellary Road 1",
+      "day": "Saturday",
+      "hour": 17
+    },
+    "actual": null,
+    "evaluation": null
+  },
+  "EVT-20260620160310-2A7BCA": {
+    "event_id": "EVT-20260620160310-2A7BCA",
+    "timestamp": "2026-06-20T16:03:10.603012",
+    "prediction": {
+      "impact_score": 54.9,
+      "risk_category": "High",
+      "closure_probability": 54.5,
+      "officers_recommended": 7,
+      "barricades_recommended": 12,
+      "normalisation_time": 98,
+      "event_cause": "public_event",
+      "corridor": "Bellary Road 1",
+      "day": "Saturday",
+      "hour": 17
+    },
+    "actual": null,
+    "evaluation": null
+  },
+  "EVT-20260620161122-490968": {
+    "event_id": "EVT-20260620161122-490968",
+    "timestamp": "2026-06-20T16:11:22.816015",
+    "prediction": {
+      "impact_score": 54.9,
+      "risk_category": "High",
+      "closure_probability": 54.5,
+      "officers_recommended": 7,
+      "barricades_recommended": 12,
+      "normalisation_time": 98,
+      "event_cause": "public_event",
+      "corridor": "Bellary Road 1",
+      "day": "Saturday",
+      "hour": 17
+    },
+    "actual": null,
+    "evaluation": null
+  },
+  "EVT-20260620190847-838EC5": {
+    "event_id": "EVT-20260620190847-838EC5",
+    "timestamp": "2026-06-20T19:08:47.469900",
+    "prediction": {
+      "impact_score": 61.4,
+      "risk_category": "High",
+      "closure_probability": 44.9,
+      "officers_recommended": 8,
+      "barricades_recommended": 10,
+      "normalisation_time": 104,
+      "event_cause": "public_event",
+      "corridor": "CBD 2",
+      "day": "Saturday",
+      "hour": 9
+    },
+    "actual": {
+      "severity": "Moderate",
+      "duration_min": 60,
+      "road_closure": false,
+      "officers_used": 5,
+      "barricades_used": 5,
+      "notes": "",
+      "recorded_at": "2026-06-20T19:10:11.730110"
+    },
+    "evaluation": {
+      "event_id": "EVT-20260620190847-838EC5",
+      "overall_score": 73.5,
+      "grade": "B",
+      "severity_accuracy": 75,
+      "severity_detail": {
+        "predicted": "High",
+        "actual": "Moderate",
+        "delta": 1
+      },
+      "duration_accuracy": 57.7,
+      "duration_detail": {
+        "predicted_min": 104,
+        "actual_min": 60
+      },
+      "closure_accuracy": 100,
+      "closure_detail": {
+        "predicted_likely": false,
+        "predicted_probability": 44.9,
+        "actual": false,
+        "correct": true
+      },
+      "resource_accuracy": 65.0,
+      "resource_detail": {
+        "officers": {
+          "predicted": 8,
+          "actual": 5,
+          "delta": 3,
+          "accuracy": 70
+        },
+        "barricades": {
+          "predicted": 10,
+          "actual": 5,
+          "delta": 5,
+          "accuracy": 60
+        }
+      },
+      "recommendation_drift": 26.5
+    }
+  },
+  "EVT-20260620202211-3E1060": {
+    "event_id": "EVT-20260620202211-3E1060",
+    "timestamp": "2026-06-20T20:22:11.978134",
+    "prediction": {
+      "impact_score": 57.3,
+      "risk_category": "High",
+      "closure_probability": 25.3,
+      "officers_recommended": 10,
+      "barricades_recommended": 15,
+      "normalisation_time": 98,
+      "event_cause": "vip_movement",
+      "corridor": "Bellary Road 1",
+      "day": "Saturday",
+      "hour": 19
+    },
+    "actual": {
+      "severity": "Moderate",
+      "duration_min": 30,
+      "road_closure": false,
+      "officers_used": 5,
+      "barricades_used": 5,
+      "notes": "",
+      "recorded_at": "2026-06-20T20:24:24.489107"
+    },
+    "evaluation": {
+      "event_id": "EVT-20260620202211-3E1060",
+      "overall_score": 59.1,
+      "grade": "C",
+      "severity_accuracy": 75,
+      "severity_detail": {
+        "predicted": "High",
+        "actual": "Moderate",
+        "delta": 1
+      },
+      "duration_accuracy": 30.6,
+      "duration_detail": {
+        "predicted_min": 98,
+        "actual_min": 30
+      },
+      "closure_accuracy": 100,
+      "closure_detail": {
+        "predicted_likely": false,
+        "predicted_probability": 25.3,
+        "actual": false,
+        "correct": true
+      },
+      "resource_accuracy": 35.0,
+      "resource_detail": {
+        "officers": {
+          "predicted": 10,
+          "actual": 5,
+          "delta": 5,
+          "accuracy": 50
+        },
+        "barricades": {
+          "predicted": 15,
+          "actual": 5,
+          "delta": 10,
+          "accuracy": 20
+        }
+      },
+      "recommendation_drift": 40.9
+    }
+  }
+}

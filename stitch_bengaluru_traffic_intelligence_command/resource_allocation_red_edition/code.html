@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resource Allocation - BTP Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#b32926",
+                        "surface-bright": "#f7f9ff",
+                        "on-secondary-fixed": "#041e2d",
+                        "on-secondary-fixed-variant": "#33495a",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#0d1d2a",
+                        "surface-container-high": "#daeafc",
+                        "outline": "#8e706d",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#d4e4f6",
+                        "inverse-on-surface": "#e7f2ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#001c38",
+                        "secondary-fixed-dim": "#b2c9de",
+                        "outline-variant": "#e2beba",
+                        "primary": "#b32926",
+                        "on-primary-container": "#630006",
+                        "on-tertiary-fixed-variant": "#2b486c",
+                        "tertiary": "#446085",
+                        "tertiary-container": "#7b97bf",
+                        "on-primary-fixed": "#410002",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "inverse-primary": "#ffb4ac",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#5a413e",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#acc8f3",
+                        "primary-container": "#fe5f55",
+                        "surface-variant": "#d4e4f6",
+                        "on-background": "#0d1d2a",
+                        "secondary-fixed": "#cde6fb",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f7f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#d3e4ff",
+                        "surface-dim": "#ccdcee",
+                        "on-primary-fixed-variant": "#900b11",
+                        "surface-container-low": "#edf4ff",
+                        "on-tertiary-container": "#0d2f51",
+                        "secondary": "#4a6173",
+                        "primary-fixed": "#ffdad6",
+                        "secondary-container": "#cde6fb",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#e2efff",
+                        "inverse-surface": "#233240",
+                        "on-secondary-container": "#506779",
+                        "background": "#f7f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "48px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Archivo Narrow"],
+                        "headline-lg": ["Archivo Narrow"],
+                        "body-lg": ["Archivo Narrow"],
+                        "label-sm": ["Archivo Narrow"],
+                        "display-lg": ["Archivo Narrow"],
+                        "headline-lg-mobile": ["Archivo Narrow"],
+                        "headline-md": ["Archivo Narrow"],
+                        "label-md": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .brutalist-card {
+            border: 1px solid #495867;
+            box-shadow: 4px 4px 0px 0px #495867;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .brutalist-card:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #495867;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<nav class="hidden md:flex bg-surface-container-low border-r-2 border-secondary h-screen w-64 flex-col py-lg shrink-0 z-40">
+<div class="px-md mb-xl flex flex-col items-center text-center">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center mb-md border-2 border-secondary overflow-hidden">
+<img alt="Bengaluru Traffic Police Seal" class="object-cover w-full h-full" data-alt="A highly detailed official seal or emblem of a traffic police department, featuring bold crest imagery, rich gold and navy tones, set against a pristine white background. The image should exude authority and civic duty in a high-contrast editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfkvgtsFfkfWLTCp-Dy7iwC8jigUA4Og4OCBQJwZGRG2MbMWAAGvK3drzJ1BpiQvnO_6zpO6PZ3VgbDy2NHUEbWct3ttXP4mWb6kTXezJCoeKTLc-zYytkkRcLWOxREg3hA7PmvdFqwOjWeliaf9o6sd4Sb6rYkzlA_P-5vmDK9hdn81gDl2um06-s-9E-lw2W1SNbvUyJl9rC--dtgGevNGkHu_gu87-cfM84es8NQQVN-uhrQ4nAZxCRSWijz2feTNbuCSUzhfsV"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">BTP Traffic Intelligence</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Command Center</p>
+<button class="mt-md bg-primary-container text-white font-label-md px-md py-sm rounded-DEFAULT uppercase tracking-wider hover:bg-primary transition-colors brutalist-card w-full">Active Alerts</button>
+</div>
+<ul class="flex-1 px-sm space-y-base overflow-y-auto">
+<li>
+<a class="flex items-center px-md py-sm rounded-DEFAULT text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined mr-md text-secondary group-hover:text-primary">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-md py-sm rounded-DEFAULT text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined mr-md text-secondary group-hover:text-primary">analytics</span>
+<span class="font-label-md">Incident Prediction</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-md py-sm rounded-DEFAULT text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined mr-md text-secondary group-hover:text-primary">map</span>
+<span class="font-label-md">Risk Map</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-md py-sm rounded-DEFAULT text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined mr-md text-secondary group-hover:text-primary">waves</span>
+<span class="font-label-md">Ripple Effect</span>
+</a>
+</li>
+<!-- ACTIVE TAB -->
+<li>
+<a class="flex items-center px-md py-sm text-primary font-bold border-r-4 border-primary bg-surface-container-high transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-md" style="font-variation-settings: 'FILL' 1;">group_add</span>
+<span class="font-label-md">Resource Allocation</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-md py-sm rounded-DEFAULT text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined mr-md text-secondary group-hover:text-primary">query_stats</span>
+<span class="font-label-md">Analytics</span>
+</a>
+</li>
+</ul>
+<div class="px-sm mt-auto pt-lg border-t-2 border-secondary">
+<a class="flex items-center px-md py-sm rounded-DEFAULT text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-md text-secondary">help</span>
+<span class="font-label-md">Support</span>
+</a>
+<a class="flex items-center px-md py-sm rounded-DEFAULT text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-md text-secondary">logout</span>
+<span class="font-label-md">Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<div class="flex-1 flex flex-col h-screen overflow-hidden bg-surface">
+<!-- TopAppBar (Shared Component) -->
+<header class="bg-surface flex items-center justify-between px-margin-desktop w-full h-20 border-b-2 border-secondary sticky top-0 z-50 shrink-0">
+<div class="flex items-center flex-1">
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface mr-xl">Command Center</h2>
+<div class="relative w-64 hidden lg:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-secondary">search</span>
+<input class="w-full pl-xl pr-sm py-sm bg-surface-container-lowest border border-secondary rounded-DEFAULT font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search directives..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-md">
+<button class="p-sm text-on-surface-variant hover:text-primary-container scale-95 transition-transform duration-100 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-primary-container scale-95 transition-transform duration-100">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-primary-container scale-95 transition-transform duration-100">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<main class="flex-1 overflow-y-auto p-margin-desktop space-y-xl">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between border-b-2 border-secondary pb-md">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-xs">Deployment Overview</h2>
+<p class="font-body-lg text-body-lg text-secondary">Real-time resource tracking and allocation for active zones.</p>
+</div>
+<div class="mt-md md:mt-0 flex space-x-md">
+<button class="bg-surface-container-lowest border-2 border-primary text-primary font-label-md px-lg py-sm uppercase tracking-wider hover:bg-surface-container-high transition-colors brutalist-card">
+                        Export Report
+                    </button>
+<button class="bg-primary-container text-white font-label-md px-lg py-sm uppercase tracking-wider hover:bg-primary transition-colors brutalist-card flex items-center">
+<span class="material-symbols-outlined mr-sm text-[18px]">add</span>
+                        New Deployment
+                    </button>
+</div>
+</div>
+<!-- Summary Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-highest border border-secondary p-lg brutalist-card relative overflow-hidden">
+<div class="absolute top-0 right-0 p-md opacity-20">
+<span class="material-symbols-outlined text-[64px] text-primary">local_police</span>
+</div>
+<h3 class="font-label-md text-secondary uppercase tracking-widest mb-sm">Active Personnel</h3>
+<div class="flex items-baseline space-x-sm">
+<span class="font-display-lg text-display-lg text-on-surface">1,248</span>
+<span class="font-body-md text-primary font-bold">+12%</span>
+</div>
+<p class="font-label-sm text-on-surface-variant mt-sm">Across 42 designated zones</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-highest border border-secondary p-lg brutalist-card relative overflow-hidden">
+<div class="absolute top-0 right-0 p-md opacity-20">
+<span class="material-symbols-outlined text-[64px] text-tertiary">fence</span>
+</div>
+<h3 class="font-label-md text-secondary uppercase tracking-widest mb-sm">Barricades Deployed</h3>
+<div class="flex items-baseline space-x-sm">
+<span class="font-display-lg text-display-lg text-on-surface">850</span>
+<span class="font-body-md text-tertiary font-bold">-5%</span>
+</div>
+<p class="font-label-sm text-on-surface-variant mt-sm">Concentrated in Sector North</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-highest border border-secondary p-lg brutalist-card relative overflow-hidden">
+<div class="absolute top-0 right-0 p-md opacity-20">
+<span class="material-symbols-outlined text-[64px] text-primary-container">alt_route</span>
+</div>
+<h3 class="font-label-md text-secondary uppercase tracking-widest mb-sm">Active Diversions</h3>
+<div class="flex items-baseline space-x-sm">
+<span class="font-display-lg text-display-lg text-on-surface">14</span>
+<span class="font-body-md text-secondary font-bold">Stable</span>
+</div>
+<p class="font-label-sm text-on-surface-variant mt-sm">Affecting major arterial routes</p>
+</div>
+</div>
+<!-- Main Layout: Table + Sidebar -->
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Main Content: Deployments Table -->
+<div class="flex-[2] bg-surface-container-lowest border border-secondary overflow-hidden brutalist-card flex flex-col">
+<div class="p-lg border-b-2 border-secondary bg-surface-container flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Current Deployments</h3>
+<div class="flex space-x-sm">
+<span class="bg-primary-fixed text-on-primary-fixed px-sm py-xs text-label-sm rounded-sm">High Priority: 3</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest border-b border-secondary font-label-md text-secondary uppercase tracking-wider">
+<th class="p-md">Zone ID</th>
+<th class="p-md">Incident Ref</th>
+<th class="p-md">Manpower</th>
+<th class="p-md">Status</th>
+<th class="p-md text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-md">
+<!-- Row 1 -->
+<tr class="border-b border-secondary hover:bg-surface-container transition-colors bg-error-container/20">
+<td class="p-md font-bold text-on-surface">Z-104 North</td>
+<td class="p-md text-on-surface-variant">INC-992A</td>
+<td class="p-md">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-xs text-primary">group</span>
+                                            120 / 150 Req.
+                                        </div>
+</td>
+<td class="p-md">
+<span class="bg-primary text-white px-sm py-xs text-label-sm rounded-sm uppercase tracking-wider">Critical</span>
+</td>
+<td class="p-md text-right">
+<button class="text-primary hover:underline font-label-md uppercase">Manage</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-secondary hover:bg-surface-container transition-colors">
+<td class="p-md font-bold text-on-surface">Z-088 Central</td>
+<td class="p-md text-on-surface-variant">INC-842C</td>
+<td class="p-md">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-xs text-secondary">group</span>
+                                            45 / 45 Req.
+                                        </div>
+</td>
+<td class="p-md">
+<span class="bg-surface-container-highest text-on-surface px-sm py-xs text-label-sm rounded-sm uppercase tracking-wider border border-secondary">Stable</span>
+</td>
+<td class="p-md text-right">
+<button class="text-tertiary hover:underline font-label-md uppercase">Manage</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-secondary hover:bg-surface-container transition-colors bg-error-container/10">
+<td class="p-md font-bold text-on-surface">Z-201 East</td>
+<td class="p-md text-on-surface-variant">INC-901B</td>
+<td class="p-md">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-xs text-primary-container">group</span>
+                                            80 / 100 Req.
+                                        </div>
+</td>
+<td class="p-md">
+<span class="bg-primary-container text-white px-sm py-xs text-label-sm rounded-sm uppercase tracking-wider">Elevated</span>
+</td>
+<td class="p-md text-right">
+<button class="text-primary hover:underline font-label-md uppercase">Manage</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="border-b border-secondary hover:bg-surface-container transition-colors bg-surface-container-low">
+<td class="p-md font-bold text-on-surface">Z-015 South</td>
+<td class="p-md text-on-surface-variant">INC-774D</td>
+<td class="p-md">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-xs text-secondary">group</span>
+                                            20 / 20 Req.
+                                        </div>
+</td>
+<td class="p-md">
+<span class="text-secondary px-sm py-xs text-label-sm uppercase tracking-wider">Demobilizing</span>
+</td>
+<td class="p-md text-right">
+<button class="text-tertiary hover:underline font-label-md uppercase">Manage</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md border-t border-secondary bg-surface-container-lowest text-center">
+<button class="text-tertiary hover:text-primary font-label-md uppercase tracking-wider">View Full Roster</button>
+</div>
+</div>
+<!-- Sidebar Content -->
+<div class="flex-1 space-y-gutter">
+<!-- Intelligence Directives -->
+<div class="bg-surface-container-lowest border border-secondary brutalist-card p-lg">
+<div class="flex items-center mb-md border-b-2 border-secondary pb-sm">
+<span class="material-symbols-outlined text-primary mr-sm text-[24px]">gavel</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Intel Directives</h3>
+</div>
+<ul class="space-y-md">
+<li class="border-l-4 border-primary pl-md py-xs">
+<span class="font-label-sm text-secondary uppercase tracking-widest block mb-xs">08:00 AM - Priority</span>
+<p class="font-body-md text-on-surface font-bold">Shift 50 units to North Sector pending VIP movement.</p>
+</li>
+<li class="border-l-4 border-tertiary pl-md py-xs">
+<span class="font-label-sm text-secondary uppercase tracking-widest block mb-xs">07:15 AM - General</span>
+<p class="font-body-md text-on-surface">Maintain current barricade lines at Central Market until 14:00.</p>
+</li>
+<li class="border-l-4 border-secondary pl-md py-xs opacity-75">
+<span class="font-label-sm text-secondary uppercase tracking-widest block mb-xs">Yesterday - Logged</span>
+<p class="font-body-md text-on-surface">South diversion lifted. Normal traffic flow resumed.</p>
+</li>
+</ul>
+</div>
+<!-- Map/Visual Widget -->
+<div class="bg-surface-container-lowest border border-secondary brutalist-card p-sm h-64 relative group cursor-pointer">
+<div class="absolute inset-0 bg-secondary/10 flex items-center justify-center pointer-events-none group-hover:bg-secondary/20 transition-colors z-10">
+<div class="bg-surface px-md py-sm border border-secondary shadow-md font-label-md text-primary uppercase tracking-wider flex items-center">
+<span class="material-symbols-outlined mr-sm">fullscreen</span>
+                                 Open Live Map
+                             </div>
+</div>
+<div class="w-full h-full bg-surface-container-high border border-outline-variant" data-location="Bengaluru" style="">
+<img alt="Live Deployment Map" class="object-cover w-full h-full opacity-80" data-alt="A highly stylized, high-contrast digital map interface of a dense urban grid, specifically resembling Bengaluru. The map uses a minimalist color palette of ghost white and glaucous blue, with sharp, brutalist red overlays indicating traffic congestion points and police deployment zones. High editorial graphic quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOpMm-Pt4GpvnS9MA34cWkNMWu1_VtHpDlgzrYo5WMb6tJwtNXaLJgTn_aOIypbjOdcqd_tjotPI3OpHLxkCd0YkL9bkVMZuSwltJYIm_w_BlXiIuUXMj2pHmegYHoAekr8CXHTezua0EPjii5VO5mYDL0HIxfLacowgUcjvTF-nV_xOkCXiOLKKHoFTBd9K2Cprmu0QgApgIWZMWEBW2HICLxArgLJWLSHg6KHX3UtWX9n8Ew7mL-vKVsTub54DpVQ4JGMO_hxiyR"/>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,289 @@
+{
+  "_log": [
+    {
+      "timestamp": "2026-06-20T15:12:35.244461",
+      "evaluations_processed": 1,
+      "changes_made": 0,
+      "changes": []
+    },
+    {
+      "timestamp": "2026-06-20T15:15:42.160889",
+      "evaluations_processed": 1,
+      "changes_made": 0,
+      "changes": []
+    },
+    {
+      "timestamp": "2026-06-20T19:10:20.608774",
+      "evaluations_processed": 2,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 1.0,
+          "new_multiplier": 0.9842,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T19:10:20.842213",
+      "evaluations_processed": 2,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.9842,
+          "new_multiplier": 0.9684,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:24:45.186166",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.9684,
+          "new_multiplier": 0.9526,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:25:21.219570",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.9526,
+          "new_multiplier": 0.9368,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:25:22.135907",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.9368,
+          "new_multiplier": 0.921,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:25:23.302717",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.921,
+          "new_multiplier": 0.9052,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:25:24.218871",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.9052,
+          "new_multiplier": 0.8894,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:25:26.235388",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.8894,
+          "new_multiplier": 0.8736,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:25:26.702095",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.8736,
+          "new_multiplier": 0.8579,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:25:27.035500",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.8579,
+          "new_multiplier": 0.8421,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:25:27.352417",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.8421,
+          "new_multiplier": 0.8263,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:25:27.819112",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.8263,
+          "new_multiplier": 0.8105,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:25:28.035600",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.8105,
+          "new_multiplier": 0.7947,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:25:28.217946",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.7947,
+          "new_multiplier": 0.7789,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:25:28.402645",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.7789,
+          "new_multiplier": 0.7631,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-20T20:25:28.585615",
+      "evaluations_processed": 3,
+      "changes_made": 1,
+      "changes": [
+        {
+          "event_cause": "public_event",
+          "previous_multiplier": 0.7631,
+          "new_multiplier": 0.7473,
+          "adjustment": -0.0157,
+          "direction": "decreased",
+          "avg_error": 3.1,
+          "sample_count": 2,
+          "reason": "Public Event was consistently overestimated by 3.1 points across 2 events."
+        }
+      ]
+    }
+  ],
+  "public_event": 0.7473
+}

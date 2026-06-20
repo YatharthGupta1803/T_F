@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Incident Prediction - BTP Traffic Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#b32926",
+                        "surface-bright": "#f7f9ff",
+                        "on-secondary-fixed": "#041e2d",
+                        "on-secondary-fixed-variant": "#33495a",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#0d1d2a",
+                        "surface-container-high": "#daeafc",
+                        "outline": "#8e706d",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#d4e4f6",
+                        "inverse-on-surface": "#e7f2ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#001c38",
+                        "secondary-fixed-dim": "#b2c9de",
+                        "outline-variant": "#e2beba",
+                        "primary": "#b32926",
+                        "on-primary-container": "#630006",
+                        "on-tertiary-fixed-variant": "#2b486c",
+                        "tertiary": "#446085",
+                        "tertiary-container": "#7b97bf",
+                        "on-primary-fixed": "#410002",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "inverse-primary": "#ffb4ac",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#5a413e",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#acc8f3",
+                        "primary-container": "#fe5f55",
+                        "surface-variant": "#d4e4f6",
+                        "on-background": "#0d1d2a",
+                        "secondary-fixed": "#cde6fb",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f7f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#d3e4ff",
+                        "surface-dim": "#ccdcee",
+                        "on-primary-fixed-variant": "#900b11",
+                        "surface-container-low": "#edf4ff",
+                        "on-tertiary-container": "#0d2f51",
+                        "secondary": "#4a6173",
+                        "primary-fixed": "#ffdad6",
+                        "secondary-container": "#cde6fb",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#e2efff",
+                        "inverse-surface": "#233240",
+                        "on-secondary-container": "#506779",
+                        "background": "#f7f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "48px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Archivo Narrow"],
+                        "headline-lg": ["Archivo Narrow"],
+                        "body-lg": ["Archivo Narrow"],
+                        "label-sm": ["Archivo Narrow"],
+                        "display-lg": ["Archivo Narrow"],
+                        "headline-lg-mobile": ["Archivo Narrow"],
+                        "headline-md": ["Archivo Narrow"],
+                        "label-md": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f7f9ff; color: #0d1d2a; }
+        .editorial-border { border: 1px solid #577399; }
+        .brutalist-pop { border: 1px solid #495867; box-shadow: 4px 4px 0px #495867; }
+        .rule-separator { border-top: 1px solid #577399; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #BDD5EA; border-radius: 10px; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden font-body-md text-body-md antialiased">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen py-lg bg-surface-container-low w-64 border-r-2 border-secondary shrink-0 relative z-20">
+<div class="px-gutter mb-xl flex items-center gap-md">
+<img alt="Bengaluru Traffic Police Seal" class="w-12 h-12 rounded-full border border-secondary shrink-0 object-cover" data-alt="A highly detailed circular emblem or seal representing Bengaluru Traffic Police in a modern, flat vector style. The seal features abstract motifs of roads and shields in deep navy blues and bittersweet reds, set against a pristine white background. High contrast, sharp edges, authoritative aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDImmwzw1g33NHzQmgOkePMPgkOZZXDk-1bJj4SyglxH8-2Key8sB6gotsfqydE-6xMz0mMYsOTNeMmAvhGthvwF7P4_B3OzzI1DM7kIJL9desx10Z4rYBkCADt6_K_QJoBSHuqkM10hL3JZNYL8FX7Pgp6aT1KowYhG5F6P3lfiVuaJzVYsZrgr67FcseTjLb7toOJLbxwMBCORGMM3HJjKoeRemycWyav6plQlVAMG8kyegEOVbuwwDSbevoLe0RcBQkGTZYDt-ig"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary leading-tight">BTP Traffic Intelligence</h1>
+<p class="font-label-sm text-label-sm text-on-secondary-fixed-variant mt-xs">Command Center</p>
+</div>
+</div>
+<button class="mx-gutter mb-lg bg-primary-container text-on-primary font-label-md text-label-md py-sm px-md rounded brutalist-pop hover:bg-surface-tint transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="warning" data-weight="fill" style="font-variation-settings: 'FILL' 1;">warning</span>
+            Active Alerts
+        </button>
+<ul class="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-sm px-md">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container transition-colors" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-primary font-bold border-r-4 border-primary bg-surface-container-high transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="analytics" data-weight="fill" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-md text-label-md">Incident Prediction</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container transition-colors" data-icon="map">map</span>
+<span class="font-label-md text-label-md">Risk Map</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container transition-colors" data-icon="waves">waves</span>
+<span class="font-label-md text-label-md">Ripple Effect</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container transition-colors" data-icon="group_add">group_add</span>
+<span class="font-label-md text-label-md">Resource Allocation</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container transition-colors" data-icon="query_stats">query_stats</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto px-md pt-lg border-t border-secondary">
+<ul class="flex flex-col gap-sm">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container transition-colors" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-md text-on-secondary-fixed-variant hover:bg-surface-container-high transition-colors duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container transition-colors" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-screen overflow-hidden bg-background">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-desktop w-full sticky top-0 z-10 h-20 bg-surface border-b-2 border-secondary shrink-0">
+<div class="flex items-center gap-lg">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">Command Center</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="hidden lg:flex items-center relative">
+<span class="material-symbols-outlined absolute left-sm text-secondary" data-icon="search">search</span>
+<input class="pl-xl pr-sm py-xs bg-surface-container-low border border-secondary rounded font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container w-64 transition-all" placeholder="Search corridors, IDs..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary-container scale-95 transition-transform duration-100 p-xs rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary-container scale-95 transition-transform duration-100 p-xs rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary-container scale-95 transition-transform duration-100 p-xs rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto px-margin-desktop py-xl custom-scrollbar relative">
+<div class="max-w-7xl mx-auto grid grid-cols-12 gap-gutter">
+<!-- Header Section -->
+<div class="col-span-12 mb-lg">
+<h2 class="font-display-lg text-display-lg text-on-surface">Incident Prediction Model</h2>
+<p class="font-body-lg text-body-lg text-secondary mt-xs max-w-3xl">Configure simulation parameters to forecast traffic impact, calculate risk levels, and generate strategic resource allocation recommendations for potential or active events.</p>
+</div>
+<!-- Simulation Parameters Form (Left Column) -->
+<div class="col-span-12 lg:col-span-4 bg-surface-bright editorial-border p-lg h-fit flex flex-col gap-lg">
+<div class="flex items-center justify-between border-b border-secondary pb-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary" data-icon="tune">tune</span>
+                            Parameters
+                        </h3>
+</div>
+<form class="flex flex-col gap-md">
+<!-- Event Cause -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Event Cause</label>
+<select class="w-full bg-surface border border-secondary rounded-none px-sm py-sm font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container appearance-none">
+<option>Severe Waterlogging</option>
+<option>Major Collision</option>
+<option>Infrastructure Failure</option>
+<option>Public Protest</option>
+</select>
+</div>
+<!-- Corridor -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Primary Corridor</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-secondary text-sm" data-icon="location_on">location_on</span>
+<input class="w-full pl-xl pr-sm py-sm bg-surface border border-secondary rounded-none font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Outer Ring Road (Silk Board to Marathahalli)"/>
+</div>
+</div>
+<!-- Date & Time Row -->
+<div class="grid grid-cols-2 gap-sm">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Date</label>
+<input class="w-full bg-surface border border-secondary rounded-none px-sm py-sm font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="date" value="2023-10-27"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Time</label>
+<input class="w-full bg-surface border border-secondary rounded-none px-sm py-sm font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="time" value="17:30"/>
+</div>
+</div>
+<!-- Priority -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Scenario Priority</label>
+<div class="flex gap-sm">
+<label class="flex-1 text-center border border-secondary py-xs bg-surface-container-high font-label-md text-label-md cursor-pointer hover:bg-surface-dim transition-colors">
+<input class="sr-only" name="priority" type="radio"/> High
+                                </label>
+<label class="flex-1 text-center border border-primary-container py-xs bg-primary-container text-on-primary font-label-md text-label-md cursor-pointer brutalist-pop">
+<input checked="" class="sr-only" name="priority" type="radio"/> Critical
+                                </label>
+</div>
+</div>
+<!-- Submit -->
+<button class="mt-md w-full bg-on-surface text-on-primary font-headline-md text-headline-md py-md rounded-none hover:bg-primary-container transition-colors flex items-center justify-center gap-sm group" type="button">
+                            Run Predictive Model
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+</div>
+<!-- Prediction Results (Right Column) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-lg">
+<!-- Top Results Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Impact Score -->
+<div class="bg-surface-container-high border border-secondary p-md flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-secondary-fixed-variant uppercase tracking-wider">Network Impact Score</span>
+<div class="mt-md flex items-end gap-sm">
+<span class="font-display-lg text-display-lg text-on-surface leading-none">84</span>
+<span class="font-body-md text-body-md text-primary-container mb-1">/100</span>
+</div>
+<div class="mt-sm h-1 w-full bg-secondary-fixed-dim">
+<div class="h-full bg-primary-container" style="width: 84%"></div>
+</div>
+</div>
+<!-- Risk Level -->
+<div class="bg-primary-container text-on-primary p-md flex flex-col justify-between brutalist-pop">
+<span class="font-label-md text-label-md uppercase tracking-wider opacity-90">Risk Level</span>
+<div class="mt-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-4xl" data-icon="warning">warning</span>
+<span class="font-headline-lg text-headline-lg">CRITICAL</span>
+</div>
+<span class="font-label-sm text-label-sm mt-sm opacity-90">Immediate Intervention Required</span>
+</div>
+<!-- Closure Prob -->
+<div class="bg-surface-bright border border-secondary p-md flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Closure Probability</span>
+<div class="mt-md flex items-center gap-sm">
+<div class="relative w-12 h-12 flex items-center justify-center rounded-full border-4 border-error-container">
+<span class="font-headline-md text-headline-md text-error absolute">92</span>
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-primary-container stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="100, 100" stroke-width="4" style="stroke-dasharray: 92, 100;"></path>
+</svg>
+</div>
+<span class="font-body-lg text-body-lg text-secondary leading-tight">High likelihood of complete gridlock within 45 mins.</span>
+</div>
+</div>
+</div>
+<!-- Strategic Recommendations Bento -->
+<div class="bg-surface border border-secondary p-lg flex-1">
+<div class="flex items-center justify-between border-b border-secondary pb-sm mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Strategic Recommendations</h3>
+<span class="bg-surface-dim text-on-surface font-label-sm text-label-sm px-xs py-1 rounded">AI Generated</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md h-full">
+<!-- Personnel -->
+<div class="border border-secondary p-md bg-surface-bright flex flex-col gap-sm">
+<div class="flex items-center gap-xs text-tertiary">
+<span class="material-symbols-outlined" data-icon="local_police">local_police</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Personnel Deployment</span>
+</div>
+<ul class="flex flex-col gap-xs mt-xs">
+<li class="flex items-start gap-sm rule-separator pt-xs">
+<span class="w-2 h-2 mt-1.5 rounded-full bg-primary-container shrink-0"></span>
+<span class="font-body-md text-body-md text-on-surface">Deploy 4 Rapid Response Units to HSR Layout junctions.</span>
+</li>
+<li class="flex items-start gap-sm rule-separator pt-xs">
+<span class="w-2 h-2 mt-1.5 rounded-full bg-secondary shrink-0"></span>
+<span class="font-body-md text-body-md text-on-surface">Position 2 Heavy Tow Trucks near Ecospace overpass.</span>
+</li>
+</ul>
+</div>
+<!-- Routes -->
+<div class="border border-secondary p-md bg-surface-bright flex flex-col gap-sm">
+<div class="flex items-center gap-xs text-tertiary">
+<span class="material-symbols-outlined" data-icon="alt_route">alt_route</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Route Diversions</span>
+</div>
+<ul class="flex flex-col gap-xs mt-xs">
+<li class="flex items-start gap-sm rule-separator pt-xs">
+<span class="font-label-sm text-label-sm bg-surface-dim px-1 mt-1 shrink-0">PRI 1</span>
+<span class="font-body-md text-body-md text-on-surface">Divert northbound ITPL traffic via Old Airport Road immediately.</span>
+</li>
+<li class="flex items-start gap-sm rule-separator pt-xs">
+<span class="font-label-sm text-label-sm bg-surface-dim px-1 mt-1 shrink-0">PRI 2</span>
+<span class="font-body-md text-body-md text-on-surface">Implement variable message signs (VMS) at Silk Board advising delay.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

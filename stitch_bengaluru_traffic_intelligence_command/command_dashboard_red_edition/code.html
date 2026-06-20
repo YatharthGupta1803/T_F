@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Command Dashboard - BTP Traffic Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#b32926",
+                      "surface-bright": "#f7f9ff",
+                      "on-secondary-fixed": "#041e2d",
+                      "on-secondary-fixed-variant": "#33495a",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#0d1d2a",
+                      "surface-container-high": "#daeafc",
+                      "outline": "#8e706d",
+                      "on-error-container": "#93000a",
+                      "surface-container-highest": "#d4e4f6",
+                      "inverse-on-surface": "#e7f2ff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed": "#001c38",
+                      "secondary-fixed-dim": "#b2c9de",
+                      "outline-variant": "#e2beba",
+                      "primary": "#b32926",
+                      "on-primary-container": "#630006",
+                      "on-tertiary-fixed-variant": "#2b486c",
+                      "tertiary": "#446085",
+                      "tertiary-container": "#7b97bf",
+                      "on-primary-fixed": "#410002",
+                      "primary-fixed-dim": "#ffb4ac",
+                      "inverse-primary": "#ffb4ac",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#5a413e",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed-dim": "#acc8f3",
+                      "primary-container": "#fe5f55",
+                      "surface-variant": "#d4e4f6",
+                      "on-background": "#0d1d2a",
+                      "secondary-fixed": "#cde6fb",
+                      "on-secondary": "#ffffff",
+                      "surface": "#f7f9ff",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed": "#d3e4ff",
+                      "surface-dim": "#ccdcee",
+                      "on-primary-fixed-variant": "#900b11",
+                      "surface-container-low": "#edf4ff",
+                      "on-tertiary-container": "#0d2f51",
+                      "secondary": "#4a6173",
+                      "primary-fixed": "#ffdad6",
+                      "secondary-container": "#cde6fb",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#e2efff",
+                      "inverse-surface": "#233240",
+                      "on-secondary-container": "#506779",
+                      "background": "#f7f9ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "48px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "md": "16px",
+                      "lg": "24px",
+                      "base": "4px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Archivo Narrow"
+                      ],
+                      "headline-lg": [
+                              "Archivo Narrow"
+                      ],
+                      "body-lg": [
+                              "Archivo Narrow"
+                      ],
+                      "label-sm": [
+                              "Archivo Narrow"
+                      ],
+                      "display-lg": [
+                              "Archivo Narrow"
+                      ],
+                      "headline-lg-mobile": [
+                              "Archivo Narrow"
+                      ],
+                      "headline-md": [
+                              "Archivo Narrow"
+                      ],
+                      "label-md": [
+                              "Archivo Narrow"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body { font-family: 'Archivo Narrow', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .fill-icon { font-variation-settings: 'FILL' 1; }
+        
+        /* High-Contrast Editorial Styles */
+        .editorial-border { border: 1px solid #577399; }
+        .editorial-border-heavy { border: 2px solid #577399; }
+        .editorial-shadow { box-shadow: 4px 4px 0px 0px #495867; }
+        .editorial-rule { border-bottom: 1px solid #577399; }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-lg bg-surface-container-low dark:bg-surface-dim h-screen w-64 border-r-2 border-secondary dark:border-outline flex-shrink-0 z-40">
+<div class="px-lg pb-lg border-b border-secondary">
+<div class="flex items-center gap-sm mb-md">
+<img class="w-12 h-12 rounded-full editorial-border" data-alt="A highly detailed circular emblem or seal representing a civic traffic intelligence authority, utilizing a color palette of deep navy blues, bright whites, and striking bittersweet red accents. The emblem features abstract geometric patterns suggesting connectivity, data networks, and roads, rendered in a sharp, modern vector style suitable for a high-tech dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIzXjjEA4mQ_C9uKNZxSz2N4N2k0XFsb9Nsev9ifQFtjPvvo5F-erxyEpn52Kg-NZcNFwQPW8cTE0oZLsa-v8M0HJXu67KGk8Ji0MpZ4Le3FQxyCLEPmgH0Dpu-jw-fpQ4MkS0QIPCodT3lukXrsVsj0tV4dbI6WR03_vYfVWVjh-oGYbaUiO00paXgVYnOsSu5gMvRQep4d0kqgu3gyrAKrjztuElSGyXDy2t_xvRjN26ELeKu6OZ3PgNg4D_lpXuSrQuT0Kh4O5J"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim leading-tight">BTP Traffic Intelligence</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Command Center</p>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary font-label-md text-label-md py-sm px-md rounded-DEFAULT editorial-shadow hover:bg-primary transition-colors flex items-center justify-center gap-sm uppercase tracking-wide border border-outline">
+<span class="material-symbols-outlined text-sm">notifications_active</span>
+                Active Alerts
+            </button>
+</div>
+<div class="flex-grow overflow-y-auto py-md">
+<ul class="space-y-base px-sm">
+<li>
+<a class="flex items-center gap-md px-md py-sm text-primary dark:text-primary-fixed-dim font-bold border-r-4 border-primary dark:border-primary-fixed-dim bg-surface-container-high dark:bg-surface-variant transition-colors duration-150 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined fill-icon">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-150 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                        Incident Prediction
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-150 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">map</span>
+                        Risk Map
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-150 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">waves</span>
+                        Ripple Effect
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-150 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">group_add</span>
+                        Resource Allocation
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-150 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+                        Analytics
+                    </a>
+</li>
+</ul>
+</div>
+<div class="px-sm py-md border-t border-secondary mt-auto">
+<ul class="space-y-base">
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-150 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">help</span>
+                        Support
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-150 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                        Sign Out
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+<!-- Interactive Background Map -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-30 grayscale contrast-125 mix-blend-multiply" data-alt="A highly stylized, high-contrast digital map of a dense urban metropolitan area, viewed from a top-down perspective. The map uses a sophisticated color scheme of pale ghostly whites and cool glaucous blues for the terrain and water bodies, with major road networks highlighted in stark white and thin, crisp, dark navy lines. Arterial routes are subtly accented with glowing bittersweet red to indicate traffic density or incidents. The style is analytical, clean, and modern, resembling an advanced tactical dashboard or a sleek SaaS intelligence interface." data-location="Bengaluru" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrAxLWK4f7KoaHh7ToxbXu6HqIi9MlPJFVF8lvKiDNzUTaClYyO1xgQrhVxr12pYFsc2elMsYz7VRVrzWHKd9iyHmq334exLl6Lb8sSJ0N8ds6MNv8zO5U96nFN9aPQuZChkGvduMCVWgjEXzSfDMJYMRziA5224SWfU7BD8LF4228JLxqpZvDox2kgcWrqVCQZ7OdAixDQd5O_n1EgaS-B6bT7cokxfVVpBjA2ASBTxzpD7N2jHHwYVZK7ftOvBd80zH2cfXiGkMP"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface/80 via-surface/40 to-surface/90"></div>
+</div>
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-desktop w-full sticky top-0 z-50 bg-surface dark:bg-background border-b-2 border-secondary dark:border-outline h-20 flex-shrink-0">
+<div class="flex items-center gap-lg">
+<button class="md:hidden text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface dark:text-inverse-on-surface uppercase tracking-tight">Command Center</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex items-center border-b border-secondary pb-1 focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant mr-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-on-surface font-body-md placeholder-on-surface-variant/50 w-64 p-0" placeholder="Search corridors, incidents..." type="text"/>
+</div>
+<div class="flex items-center gap-sm ml-lg">
+<button class="p-2 text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary-container dark:hover:text-primary-fixed scale-95 transition-transform duration-100 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary-container dark:hover:text-primary-fixed scale-95 transition-transform duration-100 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined text-2xl">settings</span>
+</button>
+<button class="p-2 text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary-container dark:hover:text-primary-fixed scale-95 transition-transform duration-100 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined text-2xl">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<main class="flex-1 overflow-y-auto z-10 p-md md:p-lg lg:p-margin-desktop relative">
+<div class="grid grid-cols-12 gap-gutter max-w-7xl mx-auto">
+<!-- Left/Main Column: KPIs and Map/Charts -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-xl">
+<!-- High-Density KPI Header Section -->
+<section>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md font-bold uppercase tracking-wide border-b-2 border-secondary pb-xs inline-block">System Overview</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<!-- KPI 1 -->
+<div class="bg-surface-bright border editorial-border p-md flex flex-col justify-between h-32 hover:bg-surface-container-highest transition-colors">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Total Incidents</span>
+<span class="material-symbols-outlined text-primary text-xl">warning</span>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-on-surface leading-none">142</div>
+<div class="font-label-sm text-label-sm text-primary flex items-center gap-xs mt-xs">
+<span class="material-symbols-outlined text-xs">trending_up</span> +12% vs avg
+                                    </div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-bright border editorial-border p-md flex flex-col justify-between h-32 hover:bg-surface-container-highest transition-colors">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Active Hotspots</span>
+<span class="material-symbols-outlined text-primary text-xl">local_fire_department</span>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-on-surface leading-none">08</div>
+<div class="font-label-sm text-label-sm text-secondary flex items-center gap-xs mt-xs">
+<span class="material-symbols-outlined text-xs">trending_flat</span> Stable
+                                    </div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-high border editorial-border-heavy editorial-shadow p-md flex flex-col justify-between h-32 transform -translate-y-1">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Closure Risk</span>
+<span class="material-symbols-outlined text-primary text-xl">block</span>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-primary leading-none">High</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-xs mt-xs">
+                                        Outer Ring Rd
+                                    </div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-bright border editorial-border p-md flex flex-col justify-between h-32 hover:bg-surface-container-highest transition-colors">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Corridors Monitored</span>
+<span class="material-symbols-outlined text-secondary text-xl">route</span>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-on-surface leading-none">45</div>
+<div class="font-label-sm text-label-sm text-secondary flex items-center gap-xs mt-xs">
+<span class="material-symbols-outlined text-xs">check_circle</span> 100% Coverage
+                                    </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Content -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter h-96">
+<!-- Primary Widget: Map Focus -->
+<div class="bg-surface-bright border editorial-border p-0 relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 bg-surface/90 backdrop-blur-sm border-b editorial-border p-sm z-10 flex justify-between items-center">
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wide">Live Density Heatmap</h3>
+<button class="text-xs font-label-sm uppercase tracking-wider text-secondary hover:text-primary transition-colors flex items-center gap-xs">
+                                    Expand <span class="material-symbols-outlined text-[16px]">open_in_full</span>
+</button>
+</div>
+<!-- Map Container Placeholder -->
+<div class="w-full h-full bg-surface-dim flex items-center justify-center pt-8">
+<img class="w-full h-full object-cover" data-alt="A focused, localized heat map visualization of a specific city district within Bengaluru. The map style is high-contrast and editorial, primarily using muted grays and deep blues for the street grid. Intense, glowing spots of bittersweet red and bright yellow indicate areas of high traffic congestion or active incidents. Small, sharp geometric icons denote specific data points. The overall aesthetic is rigorous, analytical, and modern." data-location="Bengaluru" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4wP6-mcTyC8Cm43DECGeHsZ0GHApo2YKj76dYyNa-mOEXrj6l7ERET-poaa1UN4qUwmw4t3PS-hJT-EKNQkTZP21QFTQMdI_MMO1i8U9TTwO5EENykBl2iOI5FWbB-R7HeAJhAI6BYROKswWq4uc8zBfieOy3s4mAakKokgs14RL6M2zGkSydICKT4zPKq9GfXOxxTlLFaJiukSqBxRCzayuXrY6PaEuWy4NG5pzojL44UBvrvy-XOmREWpKo4f1fuDNdR-C5xvQ4"/>
+</div>
+</div>
+<!-- Secondary Widget: Chart/Data -->
+<div class="bg-surface-bright border editorial-border p-md flex flex-col">
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wide border-b editorial-border pb-xs mb-md">Incident Velocity (24h)</h3>
+<div class="flex-1 flex flex-col justify-end gap-sm">
+<!-- Faux Bar Chart -->
+<div class="flex items-end justify-between h-48 gap-xs">
+<div class="w-full bg-secondary-container h-[20%] hover:bg-secondary transition-colors cursor-pointer" title="00:00"></div>
+<div class="w-full bg-secondary-container h-[15%] hover:bg-secondary transition-colors cursor-pointer" title="04:00"></div>
+<div class="w-full bg-secondary-container h-[45%] hover:bg-secondary transition-colors cursor-pointer" title="08:00"></div>
+<div class="w-full bg-primary-container h-[85%] hover:bg-primary transition-colors cursor-pointer editorial-shadow border border-outline" title="12:00"></div>
+<div class="w-full bg-secondary-container h-[60%] hover:bg-secondary transition-colors cursor-pointer" title="16:00"></div>
+<div class="w-full bg-secondary-container h-[40%] hover:bg-secondary transition-colors cursor-pointer" title="20:00"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant border-t editorial-border pt-xs">
+<span>00:00</span>
+<span>08:00</span>
+<span>16:00</span>
+<span>24:00</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Live Feed -->
+<div class="col-span-12 lg:col-span-4 h-[calc(100vh-140px)] flex flex-col sticky top-24">
+<div class="bg-surface-bright border editorial-border flex flex-col h-full overflow-hidden">
+<div class="p-md border-b editorial-border bg-surface-container-low flex justify-between items-center flex-shrink-0">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold uppercase tracking-tight leading-none">Live Feed</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mt-xs flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse inline-block"></span> Updating Real-time
+                                </p>
+</div>
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-0">
+<!-- Feed Item 1 (CRITICAL) -->
+<div class="p-md border-b editorial-border bg-error-container/20 hover:bg-error-container/40 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-sm">
+<span class="inline-flex items-center gap-xs bg-primary text-on-primary font-label-sm text-[10px] px-2 py-0.5 rounded-sm uppercase tracking-wider font-bold">
+                                        Critical <span class="material-symbols-outlined text-[12px]">priority_high</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-primary transition-colors">Just now</span>
+</div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-bold leading-tight mb-xs">Multi-vehicle collision on Outer Ring Road</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 leading-snug">Severe congestion building near Silk Board Junction. Emergency response units dispatched. Expected clearance: 2hrs.</p>
+<div class="mt-sm flex gap-sm">
+<button class="text-xs font-label-sm uppercase tracking-wider text-primary border-b border-transparent hover:border-primary transition-colors">Dispatch Unit</button>
+<button class="text-xs font-label-sm uppercase tracking-wider text-secondary border-b border-transparent hover:border-secondary transition-colors">View Cameras</button>
+</div>
+</div>
+<!-- Feed Item 2 -->
+<div class="p-md border-b editorial-border hover:bg-surface-container-highest transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-sm">
+<span class="inline-flex items-center gap-xs bg-surface-container-high text-on-surface border border-outline font-label-sm text-[10px] px-2 py-0.5 rounded-sm uppercase tracking-wider font-bold">
+                                        Warning <span class="material-symbols-outlined text-[12px]">warning</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface transition-colors">12 min ago</span>
+</div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-bold leading-tight mb-xs">Waterlogging detected at Koramangala</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 leading-snug">Sensors indicate 15cm water accumulation on 80ft Road. Traffic moving slowly. Automated alerts sent to civic bodies.</p>
+</div>
+<!-- Feed Item 3 -->
+<div class="p-md border-b editorial-border hover:bg-surface-container-highest transition-colors cursor-pointer group opacity-80">
+<div class="flex justify-between items-start mb-sm">
+<span class="inline-flex items-center gap-xs bg-surface-container-highest text-secondary border border-secondary/30 font-label-sm text-[10px] px-2 py-0.5 rounded-sm uppercase tracking-wider font-bold">
+                                        Info <span class="material-symbols-outlined text-[12px]">info</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface transition-colors">45 min ago</span>
+</div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-bold leading-tight mb-xs">Scheduled protest near Town Hall</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 leading-snug">Crowd gathering observed. Diverting traffic from JC Road as a precautionary measure. Situation peaceful.</p>
+</div>
+<!-- Feed Item 4 -->
+<div class="p-md border-b editorial-border hover:bg-surface-container-highest transition-colors cursor-pointer group opacity-70">
+<div class="flex justify-between items-start mb-sm">
+<span class="inline-flex items-center gap-xs bg-surface-container-highest text-secondary border border-secondary/30 font-label-sm text-[10px] px-2 py-0.5 rounded-sm uppercase tracking-wider font-bold">
+                                        Resolved <span class="material-symbols-outlined text-[12px]">check_circle</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface transition-colors">2 hrs ago</span>
+</div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-bold leading-tight mb-xs">Signal failure at Indiranagar 100ft Rd</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 leading-snug">Technicians have restored power. Traffic flow normalizing.</p>
+</div>
+</div>
+<div class="p-sm bg-surface text-center border-t editorial-border">
+<button class="text-xs font-label-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center gap-xs w-full">
+                                Load Historical Data <span class="material-symbols-outlined text-[16px]">history</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Spacing -->
+<div class="h-xl"></div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTP Traffic Intelligence — Command Center</title>
+  <meta name="description" content="AI-powered traffic forecasting and resource allocation system for Bengaluru Traffic Police." />
+
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="bg-background text-on-surface h-screen flex overflow-hidden">
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="loading-logo">🚦</div>
+    <div class="loading-text">Initialising Traffic Intelligence System</div>
+    <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+    <div class="loading-sub">BENGALURU TRAFFIC POLICE — COMMAND CENTER</div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PERSISTENT SIDE NAVIGATION BAR
+       ════════════════════════════════════════════════════════════ -->
+  <nav id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <!-- Official Logo/Seal Symbolized -->
+        <div class="brand-logo-container">
+          <span class="material-symbols-outlined font-filled">local_police</span>
+        </div>
+        <div class="brand-text">
+          <h1>BTP Traffic Intelligence</h1>
+          <p>Command Center</p>
+        </div>
+      </div>
+      <button class="btn-alerts">
+        <span class="material-symbols-outlined font-filled">notifications_active</span>
+        Active Alerts
+      </button>
+    </div>
+
+    <ul class="sidebar-menu">
+      <li class="menu-item active" data-view="dashboard">
+        <span class="material-symbols-outlined font-filled">dashboard</span>
+        Dashboard
+      </li>
+      <li class="menu-item" data-view="prediction">
+        <span class="material-symbols-outlined">analytics</span>
+        Event Simulation
+      </li>
+      <li class="menu-item" data-view="risk-map">
+        <span class="material-symbols-outlined">map</span>
+        Risk Map
+      </li>
+      <li class="menu-item" data-view="ripple">
+        <span class="material-symbols-outlined">waves</span>
+        Ripple Effect
+      </li>
+      <li class="menu-item" data-view="resource">
+        <span class="material-symbols-outlined">group_add</span>
+        Resource Allocation
+      </li>
+      <li class="menu-item" data-view="post-event">
+        <span class="material-symbols-outlined">fact_check</span>
+        Post-Event Review
+      </li>
+      <li class="menu-item" data-view="learning">
+        <span class="material-symbols-outlined">model_training</span>
+        Learning Insights
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="footer-item">
+        <span class="material-symbols-outlined">help</span>
+        Support
+      </div>
+      <div class="footer-item">
+        <span class="material-symbols-outlined">logout</span>
+        Sign Out
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════════════════════
+       MAIN WORKSPACE (HEADER + ACTIVE VIEW CONTENT)
+       ════════════════════════════════════════════════════════════ -->
+  <div id="workspace">
+    <!-- Top App Bar -->
+    <header id="workspace-header">
+      <div class="header-left">
+        <span id="view-title">Command Center</span>
+      </div>
+      <div class="header-right">
+        <!-- Search bar -->
+        <div class="search-box">
+          <span class="material-symbols-outlined">search</span>
+          <input type="text" placeholder="Search corridors, incidents..." />
+        </div>
+        <!-- Right side tools -->
+        <div class="header-actions">
+          <button class="header-action-btn relative">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="notification-badge"></span>
+          </button>
+          <button class="header-action-btn">
+            <span class="material-symbols-outlined">settings</span>
+          </button>
+          <div class="user-profile">
+            <span class="material-symbols-outlined">account_circle</span>
+            <span class="user-name">Cmdr. Rao</span>
+          </div>
+          <div class="clock-display" id="header-clock">IST 00:00:00</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Map Canvas Container (Persistent, absolutely positioned behind/beside views if needed, or inside views) -->
+    <!-- To make the map persistent and smooth, we put it in a container that we can reposition/resize dynamically! -->
+    <div id="global-map-wrapper">
+      <div id="map"></div>
+      <!-- Map Layer Controls overlay -->
+      <div class="map-controls">
+        <button class="map-toggle active" data-mode="heatmap">🔥 Heatmap</button>
+        <button class="map-toggle" data-mode="hotspots">📍 Hotspots</button>
+        <button class="map-toggle" data-mode="ripple">🌊 Ripple View</button>
+      </div>
+    </div>
+
+    <!-- View Panels -->
+    <main id="view-container">
+
+      <!-- ── VIEW 1: DASHBOARD ─────────────────────────────────── -->
+      <div id="view-dashboard" class="view-panel active">
+        <div class="dashboard-grid">
+          <!-- Left side: KPIs + Charts -->
+          <div class="dashboard-main-col">
+            <section class="overview-section">
+              <h2 class="section-title">System Overview</h2>
+              <div class="kpi-row">
+                <!-- KPI 1 -->
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-title">Total Incidents</span>
+                    <span class="material-symbols-outlined text-alert">warning</span>
+                  </div>
+                  <div class="kpi-content">
+                    <div class="kpi-num" id="dash-total-events">142</div>
+                    <span class="kpi-change text-alert"><span class="material-symbols-outlined">trending_up</span> +12% vs avg</span>
+                  </div>
+                </div>
+                <!-- KPI 2 -->
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-title">Active Hotspots</span>
+                    <span class="material-symbols-outlined text-alert">local_fire_department</span>
+                  </div>
+                  <div class="kpi-content">
+                    <div class="kpi-num" id="dash-active-hotspots">08</div>
+                    <span class="kpi-change text-neutral"><span class="material-symbols-outlined">trending_flat</span> Stable</span>
+                  </div>
+                </div>
+                <!-- KPI 3 -->
+                <div class="kpi-card highlighted">
+                  <div class="kpi-header">
+                    <span class="kpi-title">Closure Risk</span>
+                    <span class="material-symbols-outlined text-alert">block</span>
+                  </div>
+                  <div class="kpi-content">
+                    <div class="kpi-num text-alert" id="dash-closure-risk">High</div>
+                    <span class="kpi-change">Outer Ring Rd</span>
+                  </div>
+                </div>
+                <!-- KPI 4 -->
+                <div class="kpi-card">
+                  <div class="kpi-header">
+                    <span class="kpi-title">Corridors Monitored</span>
+                    <span class="material-symbols-outlined text-secondary">route</span>
+                  </div>
+                  <div class="kpi-content">
+                    <div class="kpi-num" id="dash-corridors">45</div>
+                    <span class="kpi-change text-secondary"><span class="material-symbols-outlined">check_circle</span> 100% Coverage</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Bento row (Map preview + Incident Velocity) -->
+            <div class="bento-row">
+              <div class="bento-card map-preview-card">
+                <div class="bento-header">
+                  <span class="bento-title">Live Density Heatmap</span>
+                  <button class="bento-action" onclick="switchView('risk-map')">Expand <span class="material-symbols-outlined">open_in_full</span></button>
+                </div>
+                <div class="map-placeholder-bg" id="map-preview-container">
+                  <!-- The map wrapper will be teleported here dynamically in JS, or we draw a nice static visual -->
+                </div>
+              </div>
+
+              <div class="bento-card chart-card">
+                <div class="bento-header">
+                  <span class="bento-title">Incident Velocity (24H)</span>
+                </div>
+                <div class="chart-wrapper">
+                  <canvas id="chart-hourly-dashboard"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Live Feed -->
+          <div class="dashboard-sidebar-col">
+            <div class="live-feed-card">
+              <div class="live-feed-header">
+                <div>
+                  <h3>Live Feed</h3>
+                  <span class="live-status"><span class="pulse-dot"></span> Updating Real-time</span>
+                </div>
+                <button class="feed-filter-btn"><span class="material-symbols-outlined">filter_list</span></button>
+              </div>
+              <div class="feed-items-container" id="live-incident-feed">
+                <!-- Feed Item 1 (CRITICAL) -->
+                <div class="feed-item critical">
+                  <div class="feed-item-meta">
+                    <span class="badge critical">Critical <span class="material-symbols-outlined">priority_high</span></span>
+                    <span class="feed-time">Just now</span>
+                  </div>
+                  <h4 class="feed-title">Multi-vehicle collision on Outer Ring Road</h4>
+                  <p class="feed-desc">Severe congestion building near Silk Board Junction. Emergency response units dispatched. Expected clearance: 2hrs.</p>
+                  <div class="feed-actions">
+                    <button class="btn-text alert-text">Dispatch Unit</button>
+                    <button class="btn-text secondary-text">View Cameras</button>
+                  </div>
+                </div>
+                <!-- Feed Item 2 -->
+                <div class="feed-item warning">
+                  <div class="feed-item-meta">
+                    <span class="badge warning">Warning <span class="material-symbols-outlined">warning</span></span>
+                    <span class="feed-time">12 min ago</span>
+                  </div>
+                  <h4 class="feed-title">Waterlogging detected at Koramangala</h4>
+                  <p class="feed-desc">Sensors indicate 15cm water accumulation on 80ft Road. Traffic moving slowly. Automated alerts sent to civic bodies.</p>
+                </div>
+                <!-- Feed Item 3 -->
+                <div class="feed-item info">
+                  <div class="feed-item-meta">
+                    <span class="badge info">Info <span class="material-symbols-outlined">info</span></span>
+                    <span class="feed-time">45 min ago</span>
+                  </div>
+                  <h4 class="feed-title">Scheduled protest near Town Hall</h4>
+                  <p class="feed-desc">Crowd gathering observed. Diverting traffic from JC Road as a precautionary measure. Situation peaceful.</p>
+                </div>
+                <!-- Feed Item 4 -->
+                <div class="feed-item resolved">
+                  <div class="feed-item-meta">
+                    <span class="badge resolved">Resolved <span class="material-symbols-outlined">check_circle</span></span>
+                    <span class="feed-time">2 hrs ago</span>
+                  </div>
+                  <h4 class="feed-title">Signal failure at Indiranagar 100ft Rd</h4>
+                  <p class="feed-desc">Technicians have restored power. Traffic flow normalizing.</p>
+                </div>
+              </div>
+              <button class="feed-load-btn">Load Historical Data <span class="material-symbols-outlined">history</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── VIEW 2: INCIDENT PREDICTION ───────────────────────── -->
+      <div id="view-prediction" class="view-panel">
+        <div class="prediction-grid">
+          <!-- Parameter Form (Left) -->
+          <div class="form-container-card">
+            <div class="form-header">
+              <span class="material-symbols-outlined">tune</span>
+              <h3>Simulation Parameters</h3>
+            </div>
+            <form id="predict-form" onsubmit="return false;">
+              <div class="form-group">
+                <label for="input-cause">Event Cause</label>
+                <select id="input-cause" class="form-select" required>
+                  <option value="">— Select Cause —</option>
+                  <option value="vehicle_breakdown">Vehicle Breakdown</option>
+                  <option value="accident">Accident</option>
+                  <option value="congestion">Congestion</option>
+                  <option value="construction">Construction</option>
+                  <option value="water_logging">Water Logging</option>
+                  <option value="tree_fall">Tree Fall</option>
+                  <option value="pot_holes">Pot Holes</option>
+                  <option value="road_conditions">Road Conditions</option>
+                  <option value="public_event">Public Event</option>
+                  <option value="procession">Procession</option>
+                  <option value="vip_movement">VIP Movement</option>
+                  <option value="protest">Protest</option>
+                  <option value="debris">Debris</option>
+                  <option value="others">Others</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="input-event-type">Event Type</label>
+                <select id="input-event-type" class="form-select">
+                  <option value="unplanned">Unplanned</option>
+                  <option value="planned">Planned</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="input-corridor">Primary Corridor</label>
+                <select id="input-corridor" class="form-select" required>
+                  <option value="">— Select Corridor —</option>
+                </select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="input-day">Day of Week</label>
+                  <select id="input-day" class="form-select" required>
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday" selected>Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Hour of Day</label>
+                  <div class="slider-wrap">
+                    <input type="range" class="hour-slider" id="hour-slider" min="0" max="23" value="9" />
+                    <span class="hour-display" id="hour-display">09:00</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Map coordinates prefill representation -->
+              <div class="form-group coordinates-group">
+                <label>Location Coordinates (Optional — click map to select)</label>
+                <div class="coords-inputs">
+                  <input type="number" id="input-lat" placeholder="Latitude" step="0.00001" min="12.7" max="13.35" />
+                  <input type="number" id="input-lon" placeholder="Longitude" step="0.00001" min="77.25" max="77.85" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Scenario Priority</label>
+                <div class="priority-buttons">
+                  <label class="priority-btn">
+                    <input type="radio" name="priority" value="High" />
+                    <span>High</span>
+                  </label>
+                  <label class="priority-btn active">
+                    <input type="radio" name="priority" value="Critical" checked />
+                    <span>Critical</span>
+                  </label>
+                </div>
+              </div>
+
+              <button class="btn-primary" id="predict-btn">
+                <span class="btn-text">Predict Impact</span>
+                <span class="material-symbols-outlined">arrow_forward</span>
+                <div class="spinner"></div>
+              </button>
+            </form>
+          </div>
+
+          <!-- Prediction Results (Right) -->
+          <div class="results-container">
+            <!-- Hidden state cover when prediction hasn't run yet -->
+            <div id="results-empty-state" class="empty-state" style="display: flex; flex-direction: column; justify-content: flex-start; padding: 24px;">
+              <div style="text-align: center; margin-bottom: 24px;">
+                <span class="material-symbols-outlined text-[64px] text-secondary">query_stats</span>
+                <h3>No Active Simulation</h3>
+                <p>Configure parameters on the left and run the model to view predictions, impact levels, and AI directives. You can click on the map below to select exact coordinates.</p>
+              </div>
+              <div id="prediction-map-anchor" style="flex: 1; min-height: 400px; width: 100%; border-radius: 12px; overflow: hidden; position: relative;"></div>
+            </div>
+
+            <!-- Active results state -->
+            <div id="results-section" class="prediction-results-active" style="display: none;">
+              <div class="results-cards-row">
+                <!-- Score Card -->
+                <div class="result-metric-card">
+                  <span class="result-metric-title">Network Impact Score</span>
+                  <div class="result-metric-value">
+                    <span id="impact-value">84</span>
+                    <span class="total">/100</span>
+                  </div>
+                  <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="impact-score-bar" style="width: 84%;"></div>
+                  </div>
+                </div>
+
+                <!-- Risk Badge Card -->
+                <div class="result-metric-card risk-level-card critical" id="risk-card-style">
+                  <span class="result-metric-title">Risk Level</span>
+                  <div class="risk-badge-value">
+                    <span class="material-symbols-outlined">warning</span>
+                    <span id="risk-badge">CRITICAL</span>
+                  </div>
+                  <span class="risk-meta-text" id="impact-meta">Immediate Intervention Required</span>
+                </div>
+
+                <!-- Closure Probability Gauge -->
+                <div class="result-metric-card">
+                  <span class="result-metric-title">Closure Probability</span>
+                  <div class="gauge-value-wrap">
+                    <div class="gauge-ring-container">
+                      <svg viewBox="0 0 36 36" class="gauge-ring">
+                        <path class="gauge-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="4"></path>
+                        <path class="gauge-ring-fg" id="closure-gauge-path" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="92, 100" stroke-width="4"></path>
+                      </svg>
+                      <div class="gauge-text" id="kpi-closure-prob">92%</div>
+                    </div>
+                    <div class="gauge-meta">
+                      <span class="gauge-desc" id="closure-desc">ML Prediction</span>
+                      <span class="gauge-confidence" id="closure-confidence">Confidence: —</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Explainability Panel -->
+              <div class="explainability-card" id="explainability-panel">
+                <div class="explain-header">
+                  <div class="explain-header-left">
+                    <span class="material-symbols-outlined">psychology</span>
+                    <h3>Impact Score Breakdown</h3>
+                  </div>
+                  <span class="badge info">Explainable AI</span>
+                </div>
+                <div class="explain-factors" id="explain-factors-container"></div>
+              </div>
+
+              <!-- Resource Cost + Recommendations Row -->
+              <div class="recommendations-card">
+                <div class="recs-header">
+                  <h3>Strategic Recommendations</h3>
+                  <div class="recs-header-right">
+                    <div class="cost-index-badge" id="cost-index-badge">
+                      <span class="material-symbols-outlined">account_balance</span>
+                      <span>Deployment Cost: <strong id="cost-index-value">—</strong></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="recs-grid">
+                  <!-- Personnel Deployment -->
+                  <div class="rec-panel">
+                    <div class="rec-panel-title">
+                      <span class="material-symbols-outlined">local_police</span>
+                      Personnel Deployment
+                    </div>
+                    <ul class="rec-list" id="prediction-personnel-list">
+                      <li>
+                        <span class="dot alert"></span>
+                        <span class="text">Deploy <strong id="kpi-officers">4</strong> officers to key junctions.</span>
+                      </li>
+                      <li>
+                        <span class="dot secondary"></span>
+                        <span class="text">Position <strong id="kpi-barricades">2</strong> barricades at entry/exit points.</span>
+                      </li>
+                      <li>
+                        <span class="dot info"></span>
+                        <span class="text">Hotspot Category: <strong id="kpi-hotspot">—</strong></span>
+                      </li>
+                      <li id="li-diversion-teams" style="display:none">
+                        <span class="dot alert"></span>
+                        <span class="text">Diversion Teams: <strong id="kpi-diversion-teams">0</strong></span>
+                      </li>
+                      <li id="li-emergency-teams" style="display:none">
+                        <span class="dot alert"></span>
+                        <span class="text">Emergency Response Teams: <strong id="kpi-emergency-teams">0</strong></span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Route Diversions -->
+                  <div class="rec-panel">
+                    <div class="rec-panel-title">
+                      <span class="material-symbols-outlined">alt_route</span>
+                      Route Diversions
+                    </div>
+                    <ul class="rec-list" id="prediction-routes-list">
+                      <li>
+                        <span class="priority-label">PRI 1</span>
+                        <span class="text" id="diversion-text">—</span>
+                      </li>
+                      <li>
+                        <span class="priority-label sec">EST TIME</span>
+                        <span class="text">Estimated Normalisation: <strong id="norm-time">—</strong> (Range: <span id="norm-range">—</span>)</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Forecast Timeline -->
+              <div class="forecast-card" id="forecast-panel">
+                <div class="forecast-header">
+                  <div>
+                    <span class="material-symbols-outlined">timeline</span>
+                    <h3>Impact Forecast Timeline</h3>
+                  </div>
+                  <div class="forecast-meta">
+                    <span>Peak: <strong id="forecast-peak">—</strong></span>
+                    <span>Avg: <strong id="forecast-avg">—</strong></span>
+                  </div>
+                </div>
+                <div class="forecast-chart-wrap">
+                  <canvas id="chart-forecast"></canvas>
+                </div>
+              </div>
+
+              <!-- Live Traffic Context Panel -->
+              <div class="live-context-card" id="live-context-panel">
+                <div class="live-context-header">
+                  <div class="live-context-title-row">
+                    <span class="material-symbols-outlined">traffic</span>
+                    <h3>Live Traffic Context</h3>
+                    <span class="badge" id="live-ctx-badge">—</span>
+                  </div>
+                  <span class="live-ctx-source" id="live-ctx-source"></span>
+                </div>
+                <div class="live-context-metrics" id="live-ctx-metrics">
+                  <div class="live-metric">
+                    <span class="live-metric-label">Congestion Index</span>
+                    <span class="live-metric-value" id="live-ctx-congestion">—</span>
+                  </div>
+                  <div class="live-metric">
+                    <span class="live-metric-label">Traffic Density</span>
+                    <span class="live-metric-value" id="live-ctx-density">—</span>
+                  </div>
+                  <div class="live-metric">
+                    <span class="live-metric-label">Avg Speed</span>
+                    <span class="live-metric-value" id="live-ctx-speed">—</span>
+                  </div>
+                  <div class="live-metric">
+                    <span class="live-metric-label">Nearby Incidents</span>
+                    <span class="live-metric-value" id="live-ctx-incidents">—</span>
+                  </div>
+                </div>
+                <div class="live-adjustment-info" id="live-adjustment-info" style="display:none">
+                  <span class="material-symbols-outlined">sync_alt</span>
+                  <span id="live-adjustment-text"></span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ── VIEW 3: RISK MAP ───────────────────────────────────── -->
+      <div id="view-risk-map" class="view-panel">
+        <div class="risk-map-layout">
+          <!-- The Map workspace placeholder where Leaflet map will be loaded in full width -->
+          <div class="map-workspace-col" id="map-workspace-anchor">
+            <!-- Managed dynamically by JS -->
+          </div>
+
+          <!-- Cluster Analysis Sidebar (Right) -->
+          <aside class="cluster-sidebar-card">
+            <div class="cluster-header">
+              <h3>Cluster Analysis</h3>
+              <button class="filter-btn"><span class="material-symbols-outlined">filter_list</span></button>
+            </div>
+            <div class="cluster-status-panel">
+              <div class="status-summary-row">
+                <span class="title">Current Status</span>
+                <span class="status-val text-alert">SEVERE</span>
+              </div>
+              <div class="status-progress-track">
+                <div class="status-progress-fill" style="width: 75%;"></div>
+              </div>
+              <div class="status-labels">
+                <span>Normal</span>
+                <span>Critical</span>
+              </div>
+            </div>
+
+            <div class="cluster-list-container" id="cluster-list">
+              <!-- Silk Board -->
+              <div class="cluster-item hover-effect active">
+                <div class="cluster-item-title-row">
+                  <div>
+                    <h4>Silk Board Junction</h4>
+                    <p>Corridor S-12</p>
+                  </div>
+                  <span class="badge-pill error">Severe</span>
+                </div>
+                <div class="cluster-item-meta">
+                  <div class="meta-item"><span class="material-symbols-outlined">schedule</span> +45m delay</div>
+                  <div class="meta-item"><span class="material-symbols-outlined">trending_up</span> Expanding</div>
+                </div>
+              </div>
+              <!-- KR Puram -->
+              <div class="cluster-item hover-effect">
+                <div class="cluster-item-title-row">
+                  <div>
+                    <h4>KR Puram Bridge</h4>
+                    <p>Corridor E-04</p>
+                  </div>
+                  <span class="badge-pill error">Severe</span>
+                </div>
+                <div class="cluster-item-meta">
+                  <div class="meta-item"><span class="material-symbols-outlined">schedule</span> +30m delay</div>
+                  <div class="meta-item"><span class="material-symbols-outlined">drag_handle</span> Static</div>
+                </div>
+              </div>
+              <!-- Hebbal -->
+              <div class="cluster-item hover-effect">
+                <div class="cluster-item-title-row">
+                  <div>
+                    <h4>Hebbal Flyover</h4>
+                    <p>Corridor N-01</p>
+                  </div>
+                  <span class="badge-pill secondary">Moderate</span>
+                </div>
+                <div class="cluster-item-meta">
+                  <div class="meta-item"><span class="material-symbols-outlined">schedule</span> +15m delay</div>
+                  <div class="meta-item"><span class="material-symbols-outlined">trending_down</span> Clearing</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cluster-actions">
+              <button class="btn-secondary w-full" id="deploy-units-btn">Deploy Units to Top Clusters</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ── VIEW 4: RIPPLE EFFECT ──────────────────────────────── -->
+      <div id="view-ripple" class="view-panel">
+        <div class="ripple-layout">
+          <!-- Map container is floating here -->
+          <div class="ripple-map-col" id="ripple-map-anchor"></div>
+
+          <!-- Ripple Analysis sidebar -->
+          <aside class="ripple-sidebar">
+            <div class="ripple-sidebar-header">
+              <h3>Ripple Propagation</h3>
+              <p>Congestion bleed across connected corridors</p>
+            </div>
+
+            <div class="ripple-source-info-panel" id="ripple-info-panel-box">
+              <div class="info-row">
+                <span class="label">Source Corridor</span>
+                <span class="val" id="ripple-source">—</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Affected Downstream</span>
+                <span class="val text-alert" id="ripple-affected-count">—</span>
+              </div>
+            </div>
+
+            <div class="ripple-table-container">
+              <table class="ripple-table">
+                <thead>
+                  <tr>
+                    <th>Corridor</th>
+                    <th>Impact Score</th>
+                    <th>Risk Category</th>
+                    <th>Delay</th>
+                  </tr>
+                </thead>
+                <tbody id="ripple-tbody">
+                  <tr>
+                    <td colspan="4">
+                      <div class="empty-table-state">
+                        <span class="material-symbols-outlined text-[32px] text-secondary">waves</span>
+                        <p>No active propagation data. Run a simulation in Incident Prediction first.</p>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ── VIEW 5: RESOURCE ALLOCATION ───────────────────────── -->
+      <div id="view-resource" class="view-panel">
+        <div class="resource-grid">
+          <!-- Summary stats cards row -->
+          <div class="resource-top-cards">
+            <!-- Active personnel -->
+            <div class="resource-card">
+              <div class="res-card-icon text-alert"><span class="material-symbols-outlined">local_police</span></div>
+              <div class="res-card-content">
+                <span class="res-title">Active Personnel</span>
+                <div class="res-value-row">
+                  <span class="res-val">1,248</span>
+                  <span class="res-pct text-alert">+12%</span>
+                </div>
+                <p class="res-desc">Across 42 designated zones</p>
+              </div>
+            </div>
+            <!-- Barricades -->
+            <div class="resource-card">
+              <div class="res-card-icon text-secondary"><span class="material-symbols-outlined">fence</span></div>
+              <div class="res-card-content">
+                <span class="res-title">Barricades Deployed</span>
+                <div class="res-value-row">
+                  <span class="res-val">850</span>
+                  <span class="res-pct text-secondary">-5%</span>
+                </div>
+                <p class="res-desc">Concentrated in Sector North</p>
+              </div>
+            </div>
+            <!-- Diversions -->
+            <div class="resource-card">
+              <div class="res-card-icon text-alert"><span class="material-symbols-outlined">alt_route</span></div>
+              <div class="res-card-content">
+                <span class="res-title">Active Diversions</span>
+                <div class="res-value-row">
+                  <span class="res-val">14</span>
+                  <span class="res-pct text-neutral">Stable</span>
+                </div>
+                <p class="res-desc">Affecting major arterial routes</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table + Directives Row -->
+          <div class="resource-main-layout">
+            <!-- Left: Deployments Table -->
+            <div class="deployments-table-card">
+              <div class="table-card-header">
+                <h3>Current Deployments</h3>
+                <span class="badge error">High Priority: 3</span>
+              </div>
+              <div class="table-scroll-container">
+                <table class="deployments-table">
+                  <thead>
+                    <tr>
+                      <th>Zone ID</th>
+                      <th>Incident Ref</th>
+                      <th>Manpower Status</th>
+                      <th>Risk Level</th>
+                      <th class="text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="critical-row">
+                      <td class="font-bold">Z-104 North</td>
+                      <td class="text-muted">INC-992A</td>
+                      <td>
+                        <span class="material-symbols-outlined text-[16px] text-alert vertical-align-middle">group</span>
+                        120 / 150 Req.
+                      </td>
+                      <td><span class="badge-pill error">Critical</span></td>
+                      <td class="text-right"><button class="action-btn text-alert">Manage</button></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold">Z-088 Central</td>
+                      <td class="text-muted">INC-842C</td>
+                      <td>
+                        <span class="material-symbols-outlined text-[16px] text-secondary vertical-align-middle">group</span>
+                        45 / 45 Req.
+                      </td>
+                      <td><span class="badge-pill stable">Stable</span></td>
+                      <td class="text-right"><button class="action-btn text-secondary">Manage</button></td>
+                    </tr>
+                    <tr class="elevated-row">
+                      <td class="font-bold">Z-201 East</td>
+                      <td class="text-muted">INC-901B</td>
+                      <td>
+                        <span class="material-symbols-outlined text-[16px] text-alert vertical-align-middle">group</span>
+                        80 / 100 Req.
+                      </td>
+                      <td><span class="badge-pill warning">Elevated</span></td>
+                      <td class="text-right"><button class="action-btn text-alert">Manage</button></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold">Z-015 South</td>
+                      <td class="text-muted">INC-774D</td>
+                      <td>
+                        <span class="material-symbols-outlined text-[16px] text-secondary vertical-align-middle">group</span>
+                        20 / 20 Req.
+                      </td>
+                      <td><span class="badge-pill demobilizing">Demobilizing</span></td>
+                      <td class="text-right"><button class="action-btn text-secondary">Manage</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right: Directives & Mini Map -->
+            <div class="directives-sidebar">
+              <div class="directives-card">
+                <div class="directives-header">
+                  <span class="material-symbols-outlined text-alert">gavel</span>
+                  <h3>Intel Directives</h3>
+                </div>
+                <ul class="directives-list">
+                  <li class="directive-item primary-border">
+                    <span class="time-header">08:00 AM - Priority</span>
+                    <p>Shift 50 units to North Sector pending VIP movement.</p>
+                  </li>
+                  <li class="directive-item secondary-border">
+                    <span class="time-header">07:15 AM - General</span>
+                    <p>Maintain current barricade lines at Central Market until 14:00.</p>
+                  </li>
+                  <li class="directive-item neutral-border">
+                    <span class="time-header">Yesterday - Logged</span>
+                    <p>South diversion lifted. Normal traffic flow resumed.</p>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Mini map representation -->
+              <div class="mini-map-card" onclick="switchView('risk-map')">
+                <div class="overlay">
+                  <button class="btn-text alert-text"><span class="material-symbols-outlined">fullscreen</span> Open Live Map</button>
+                </div>
+                <div id="mini-map-preview"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── VIEW 6: POST-EVENT REVIEW ────────────────────────── -->
+      <div id="view-post-event" class="view-panel">
+        <div class="post-event-layout">
+          <!-- Event Selection -->
+          <div class="post-event-form-card">
+            <div class="form-header">
+              <span class="material-symbols-outlined">fact_check</span>
+              <h3>Post-Event Evaluation</h3>
+            </div>
+            <div class="form-group">
+              <label for="pe-event-select">Select Simulation Event</label>
+              <select id="pe-event-select" class="form-select">
+                <option value="">— Select Event —</option>
+              </select>
+            </div>
+            <div id="pe-prediction-summary" class="pe-summary-panel" style="display:none">
+              <h4>Prediction Summary</h4>
+              <div class="pe-summary-grid" id="pe-summary-grid"></div>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border-light);margin:16px 0">
+            <h4 style="font-size:13px;text-transform:uppercase;color:var(--text-muted);letter-spacing:1px;margin-bottom:12px">Record Actual Outcome</h4>
+            <form id="pe-outcome-form" onsubmit="return false;">
+              <div class="form-group">
+                <label for="pe-severity">Actual Severity</label>
+                <select id="pe-severity" class="form-select">
+                  <option value="Low">Low</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="High" selected>High</option>
+                  <option value="Critical">Critical</option>
+                </select>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="pe-duration">Actual Duration (min)</label>
+                  <input type="number" id="pe-duration" class="form-select" value="60" min="0" max="1440">
+                </div>
+                <div class="form-group">
+                  <label for="pe-closure">Road Closure?</label>
+                  <select id="pe-closure" class="form-select">
+                    <option value="false">No</option>
+                    <option value="true">Yes</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="pe-officers">Officers Used</label>
+                  <input type="number" id="pe-officers" class="form-select" value="5" min="0" max="100">
+                </div>
+                <div class="form-group">
+                  <label for="pe-barricades">Barricades Used</label>
+                  <input type="number" id="pe-barricades" class="form-select" value="5" min="0" max="100">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="pe-notes">Notes</label>
+                <input type="text" id="pe-notes" class="form-select" placeholder="Optional notes...">
+              </div>
+              <button class="btn-primary" id="pe-submit-btn">
+                <span class="btn-text">Submit Evaluation</span>
+                <span class="material-symbols-outlined">send</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Report Card -->
+          <div class="post-event-results-card">
+            <div id="pe-empty-state" class="empty-state">
+              <span class="material-symbols-outlined" style="font-size:48px;color:var(--text-muted)">assignment</span>
+              <h3>No Evaluation Yet</h3>
+              <p>Select an event and submit actual outcomes to generate a report card comparing predictions vs reality.</p>
+            </div>
+            <div id="pe-report-card" style="display:none">
+              <div class="pe-grade-header">
+                <div class="pe-grade-circle" id="pe-grade-circle">
+                  <span id="pe-grade-letter">—</span>
+                </div>
+                <div class="pe-grade-meta">
+                  <h3>Event Report Card</h3>
+                  <span class="pe-overall-score">Overall Score: <strong id="pe-overall-score">—</strong>/100</span>
+                </div>
+              </div>
+              <div class="pe-accuracy-grid" id="pe-accuracy-grid"></div>
+              <div class="pe-comparison-table" id="pe-comparison-container"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── VIEW 7: LEARNING INSIGHTS ──────────────────────────── -->
+      <div id="view-learning" class="view-panel">
+        <div class="learning-layout">
+          <!-- Calibration Weights -->
+          <div class="learning-main-card">
+            <div class="learning-header">
+              <div>
+                <span class="material-symbols-outlined">model_training</span>
+                <h3>Operational Feedback Engine</h3>
+              </div>
+              <button class="btn-secondary" id="recalibrate-btn" style="width:auto;padding:8px 20px">
+                <span class="material-symbols-outlined" style="font-size:16px;vertical-align:middle">refresh</span>
+                Recalibrate
+              </button>
+            </div>
+            <p class="learning-desc">The system continuously learns from post-event feedback to improve future predictions. When events are consistently over- or under-estimated, the engine adjusts calibration weights for that event type.</p>
+            <div class="calibration-weights-grid" id="calibration-weights-grid">
+              <div class="empty-state" style="padding:24px">
+                <span class="material-symbols-outlined" style="font-size:36px;color:var(--text-muted)">tune</span>
+                <p>No calibration data yet. Complete post-event evaluations to begin learning.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Model Info + History -->
+          <div class="learning-sidebar">
+            <div class="model-info-card">
+              <h3>ML Model Info</h3>
+              <div class="model-stats" id="model-stats-container">
+                <div class="model-stat-row">
+                  <span class="label">Model</span>
+                  <span class="val">RandomForest</span>
+                </div>
+                <div class="model-stat-row">
+                  <span class="label">Training Data</span>
+                  <span class="val">8,173 incidents</span>
+                </div>
+                <div class="model-stat-row">
+                  <span class="label">Status</span>
+                  <span class="val" id="model-status">Loading...</span>
+                </div>
+              </div>
+              <h4 style="margin-top:16px;font-size:12px;text-transform:uppercase;color:var(--text-muted);letter-spacing:1px">Feature Importance</h4>
+              <div class="feature-importance-list" id="feature-importance-list"></div>
+            </div>
+
+            <div class="calibration-log-card">
+              <h3>Calibration History</h3>
+              <div class="calibration-log" id="calibration-log">
+                <p class="text-muted" style="font-size:12px;padding:8px">No calibration events yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- App Scripts -->
+  <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
